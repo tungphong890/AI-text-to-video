@@ -1,0 +1,63 @@
+# ArcStudio — Dependency Requirements
+# Node.js runtime: >= 18.x (recommended: 20.x LTS or 24.x)
+# Package manager: npm >= 9.x
+#
+# Install all dependencies with:
+#   npm install
+#
+# ============================================================
+# Production Dependencies
+# ============================================================
+
+@google/genai@^1.49.0          # Google Gemini AI SDK (image generation)
+next@16.2.3                    # Next.js framework (App Router)
+react@19.2.4                   # React UI library
+react-dom@19.2.4               # React DOM renderer
+axios@^1.15.0                  # HTTP client (for custom fetch wrappers)
+uuid@^13.0.0                   # UUID generation for character IDs
+
+# ============================================================
+# Development Dependencies
+# ============================================================
+
+@tailwindcss/postcss@^4        # Tailwind CSS PostCSS integration
+@types/node@^20                # TypeScript types for Node.js
+@types/react@^19               # TypeScript types for React
+@types/react-dom@^19           # TypeScript types for React DOM
+@types/uuid@^10.0.0            # TypeScript types for uuid
+eslint@^9                      # JavaScript/TypeScript linter
+eslint-config-next@16.2.3      # ESLint rules for Next.js
+tailwindcss@^4                 # Tailwind CSS utility framework
+typescript@^5                  # TypeScript compiler
+
+# ============================================================
+# External API Services Required (API keys needed)
+# ============================================================
+
+# Google Gemini Image Generation
+#   Model: gemini-2.0-flash-preview-image-generation
+#   Get API key: https://aistudio.google.com/app/apikey
+#   Set env var: GEMINI_API_KEY
+
+# Bytedance Ark / Seedance 1.5 Pro (Video generation)
+#   Model: seedance-1-5-pro-251215
+#   Get API key: https://www.volcengine.com/product/ark
+#   Set env var: ARK_API_KEY
+
+# ============================================================
+# Optional Production Dependencies
+# ============================================================
+
+# For persistent character sessions (Redis):
+#   ioredis@^5 or redis@^4
+#   Set env var: REDIS_URL=redis://localhost:6379
+
+# For video/image storage (Cloudflare R2 or AWS S3):
+#   @aws-sdk/client-s3@^3
+#   Set env vars: R2_BUCKET_NAME, R2_ACCOUNT_ID, R2_ACCESS_KEY_ID, R2_SECRET_ACCESS_KEY
+
+# For rate limiting:
+#   rate-limiter-flexible@^5
+
+# For image processing:
+#   sharp@^0.33
